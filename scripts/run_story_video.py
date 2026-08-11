@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -40,7 +41,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--title", default="手绘故事")
     parser.add_argument(
         "--style",
-        default="colored-pencil-diary",
+        default="daily-routine-doodle",
         help="Built-in style id, number, Chinese name, or alias",
     )
     parser.add_argument(
@@ -85,7 +86,16 @@ def require_project(project: Path) -> None:
         raise SystemExit(f"Story video project is incomplete; missing: {', '.join(missing)}")
 
 
+def normalize_command(command: list[str]) -> list[str]:
+    if command and command[0] == "npm":
+        executable = shutil.which("npm.cmd" if os.name == "nt" else "npm") or shutil.which("npm")
+        if executable:
+            return [executable, *command[1:]]
+    return command
+
+
 def run(command: list[str], project: Path) -> None:
+    command = normalize_command(command)
     subprocess.run(command, cwd=project, check=True)
 
 

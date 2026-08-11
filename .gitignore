@@ -14,3 +14,6 @@ uploaded-pages.json
 *.zip
 .DS_Store
 .npm-cache/
+.codex/
+storyboard.*.generated.json
+storyboard.*.plan.json

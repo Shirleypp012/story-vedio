@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {resolveStyle} from './handdrawn-style-library.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 const parseArgs = (tokens) => {
   const parsed = {};
@@ -454,8 +455,8 @@ Constraints: non-graphic, emotionally restrained storytelling; no blood, wounds,
         absoluteAsset(masterName),
         '-vf',
         usesImage2Text
-          ? 'crop=1024:1024:0:512,format=gray,eq=contrast=1.18:brightness=0.035,unsharp=5:5:0.55:5:5:0'
-          : 'format=gray,eq=contrast=1.18:brightness=0.035,unsharp=5:5:0.55:5:5:0',
+          ? 'crop=1024:1024:0:512,format=gray'
+          : 'format=gray',
         '-frames:v',
         '1',
         '-y',
@@ -593,5 +594,5 @@ console.log(
 );
 
 if (shouldRender) {
-  execFileSync('npm', ['run', 'render'], {cwd: root, stdio: 'inherit'});
+  execFileSync(npmCommand, ['run', 'render'], {cwd: root, stdio: 'inherit'});
 }
